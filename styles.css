@@ -246,19 +246,51 @@ body {
     position: absolute;
     width: 100%;
     height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.particle {
-    position: absolute;
-    background: var(--secondary-blue);
-    border-radius: 50%;
-    opacity: 0.3;
-    animation: float linear infinite;
+#diagram-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.25;
 }
 
-@keyframes float {
-    to {
-        transform: translateY(-100vh) rotate(360deg);
+#diagram-container svg {
+    width: 80%;
+    height: auto;
+}
+
+#diagram-container svg * {
+    stroke: rgba(255, 255, 255, 0.3);
+}
+
+#diagram-container .energy-line {
+    stroke: #60a5fa !important;
+    stroke-width: 3 !important;
+    fill: none !important;
+    stroke-dasharray: 20 10 !important;
+    animation: energy-flow 3s linear infinite;
+    filter: drop-shadow(0 0 4px #60a5fa);
+}
+
+#diagram-container .component-static {
+    stroke: rgba(147, 197, 253, 0.6) !important;
+    stroke-width: 1.5 !important;
+    fill: rgba(96, 165, 250, 0.15) !important;
+    filter: drop-shadow(0 0 2px rgba(96, 165, 250, 0.4));
+}
+
+@keyframes energy-flow {
+    0% {
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dashoffset: -60;
     }
 }
 
@@ -919,6 +951,12 @@ section {
 
 .technologies {
     background: var(--white);
+}
+
+@keyframes dash-flow {
+    to {
+        stroke-dashoffset: -100;
+    }
 }
 
 .tech-categories {
