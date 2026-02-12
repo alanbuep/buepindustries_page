@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     setTimeout(() => {
         const loader = document.getElementById('loader');
         loader.classList.add('hidden');
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function typeWriter() {
         const currentPhrase = phrases[phraseIndex];
-        
+
         if (isDeleting) {
             heroText.textContent = currentPhrase.substring(0, charIndex - 1);
             charIndex--;
@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.getElementById('contactForm');
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        
+
         const formData = new FormData(contactForm);
         const data = {};
         formData.forEach((value, key) => {
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         console.log('Datos del formulario:', data);
-        
+
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<span>Enviando...</span>';
@@ -233,11 +233,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    document.querySelectorAll('section').forEach(section => {
-        observer.observe(section);
+    document.querySelectorAll('.service-card, .project-card, .value-card, .cta-section').forEach(card => {
+        observer.observe(card);
     });
 
-    document.querySelectorAll('.service-card, .project-card, .value-card').forEach(card => {
+    document.querySelectorAll('.service-card, .project-card, .value-card, .cta-section').forEach(card => {
+        card.classList.add('fade-in'); // Ensure fade-in class is added but initially hidden via CSS if needed, or rely on observer
         observer.observe(card);
     });
 
@@ -260,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function parallaxEffect() {
         const scrolled = window.pageYOffset;
         const parallaxElements = document.querySelectorAll('.hero-background');
-        
+
         parallaxElements.forEach(element => {
             const speed = 0.5;
             element.style.transform = `translateY(${scrolled * speed}px)`;
@@ -278,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             if (this.getAttribute('href') === '#') return;
-            
+
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
