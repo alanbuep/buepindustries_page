@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Buep Industries - Líderes en ingeniería electrónica, eléctrica y automatización industrial. Más de 15 años desarrollando soluciones tecnológicas innovadoras para empresas de alto nivel.">
-    <meta name="keywords" content="ingeniería electrónica, automatización industrial, diseño PCB, IoT industrial, PLC, tableros eléctricos, media tensión, ingeniería eléctrica, Buenos Aires, Argentina">
+    <meta name="description" content="Buep Industries — Plataforma de Monitoreo y Control IoT (Cloud y On-Premise) e ingeniería electrónica, eléctrica y automatización industrial. React, NestJS, MQTT, ESP32 y hardware a medida.">
+    <meta name="keywords" content="plataforma IoT, monitoreo industrial, control remoto, MQTT, ESP32, NestJS, React, InfluxDB, Edge computing, on-premise, ingeniería electrónica, automatización industrial, diseño PCB, PLC, Buenos Aires, Argentina">
     <meta name="author" content="Buep Industries">
-    <meta property="og:title" content="Buep Industries - Ingeniería y Automatización Industrial">
-    <meta property="og:description" content="Soluciones integrales en ingeniería electrónica y automatización para la industria moderna">
-    <meta property="og:image" content="img/logo_v1.webp">
+    <meta property="og:title" content="Buep Industries — Plataforma IoT e Ingeniería Industrial">
+    <meta property="og:description" content="Plataforma de monitoreo y control IoT híbrida (Cloud + On-Premise) con hardware a medida. Demo en vivo del medidor BM100.">
+    <meta property="og:image" content="img/projects/bm100.svg">
     <meta property="og:url" content="https://www.buepindustries.com.ar">
-    <title>Buep Industries | Ingeniería Electrónica y Automatización Industrial</title>
+    <title>Buep Industries | Plataforma IoT y Automatización Industrial</title>
     <link rel="icon" href="img/escudo_logo.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +40,8 @@
                 <a href="#home" class="nav-link active">Inicio</a>
                 <a href="#about" class="nav-link">Nosotros</a>
                 <a href="#services" class="nav-link">Servicios</a>
+                <a href="#platform" class="nav-link">Plataforma IoT</a>
+                <a href="#architecture" class="nav-link">Arquitectura</a>
                 <a href="#projects" class="nav-link">Proyectos</a>
                 <a href="#technologies" class="nav-link">Tecnologías</a>
                 <a href="#contact" class="nav-link">Contacto</a>
@@ -295,7 +297,8 @@
                     </a>
                 </div>
 
-                <div class="service-card" data-category="iot">
+                <div class="service-card service-card-featured" data-category="iot">
+                    <span class="service-badge">Producto</span>
                     <div class="service-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M5 12.55a11 11 0 0114.08 0"/>
@@ -303,15 +306,15 @@
                             <line x1="12" y1="20" x2="12.01" y2="20"/>
                         </svg>
                     </div>
-                    <h3>IoT Industrial</h3>
-                    <p>Soluciones de Internet de las Cosas para monitoreo remoto y análisis de datos en tiempo real</p>
+                    <h3>Plataforma IoT Buep</h3>
+                    <p>Solución integral híbrida — Cloud o On-Premise — para monitoreo y control en tiempo real, con hardware a medida y stack moderno end-to-end.</p>
                     <ul class="service-features">
-                        <li>Sensores inteligentes</li>
-                        <li>Cloud computing</li>
-                        <li>Analytics & AI</li>
+                        <li>Cloud + On-Premise (Edge)</li>
+                        <li>MQTT + ESP32 a medida</li>
+                        <li>Dashboards React en tiempo real</li>
                     </ul>
-                    <a href="#contact" class="service-link">
-                        <span>Consultar</span>
+                    <a href="#platform" class="service-link">
+                        <span>Ver plataforma</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M5 12h14m-7-7l7 7-7 7"/>
                         </svg>
@@ -387,6 +390,142 @@
         </div>
     </section>
 
+    <section id="platform" class="platform">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Producto</span>
+                <h2 class="section-title">Plataforma de Monitoreo y Control IoT</h2>
+                <p class="section-subtitle">
+                    Solución integral híbrida — Cloud o On-Premise — diseñada para industria, agro y entornos con requisitos estrictos de seguridad y latencia.
+                </p>
+            </div>
+
+            <div class="platform-hero">
+                <div class="platform-pitch">
+                    <ul class="platform-bullets">
+                        <li>
+                            <strong>Hardware a medida</strong>
+                            <span>ESP32 / Arduino / Raspberry Pi con sensores industriales (PZEM, DS18B20, ADC de alta resolución).</span>
+                        </li>
+                        <li>
+                            <strong>Comunicación robusta</strong>
+                            <span>MQTT sobre TLS con broker Mosquitto. Reconexión automática, QoS configurable, buffer offline.</span>
+                        </li>
+                        <li>
+                            <strong>Stack moderno</strong>
+                            <span>Backend NestJS, frontend React responsive, MongoDB para configuración, InfluxDB / TimescaleDB para series temporales.</span>
+                        </li>
+                        <li>
+                            <strong>Despliegue flexible</strong>
+                            <span>Docker Compose listo para correr en cloud público, servidor privado, o mini PC en planta con VPN Tailscale / ZeroTier.</span>
+                        </li>
+                    </ul>
+                    <div class="platform-cta">
+                        <a href="#demo" class="btn btn-primary">
+                            <span>Ver demo en vivo</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14m-7-7l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="docs/Manual_BM100.pdf" target="_blank" rel="noopener" class="btn btn-platform-outline">
+                            <span>Manual BM100 (PDF)</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="platform-stack" aria-label="Stack tecnológico">
+                    <span class="stack-pill">React</span>
+                    <span class="stack-pill">NestJS</span>
+                    <span class="stack-pill">MQTT</span>
+                    <span class="stack-pill">Mosquitto</span>
+                    <span class="stack-pill">MongoDB</span>
+                    <span class="stack-pill">InfluxDB</span>
+                    <span class="stack-pill">Docker</span>
+                    <span class="stack-pill">ESP32</span>
+                    <span class="stack-pill">Tailscale / ZeroTier</span>
+                </div>
+            </div>
+
+            <div class="deployment-modes">
+                <div class="mode-card mode-cloud">
+                    <div class="mode-header">
+                        <div class="mode-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
+                            </svg>
+                        </div>
+                        <h3>Cloud</h3>
+                    </div>
+                    <p>Despliegue en servidores remotos. Acceso global desde cualquier lugar, escalado horizontal automático, mantenimiento gestionado.</p>
+                    <ul class="mode-features">
+                        <li>Acceso desde web y mobile</li>
+                        <li>Backups y monitoreo 24/7</li>
+                        <li>Multi-sitio con un único panel</li>
+                    </ul>
+                </div>
+                <div class="mode-card mode-edge">
+                    <div class="mode-header">
+                        <div class="mode-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="4" width="20" height="14" rx="2"/>
+                                <path d="M8 22h8M12 18v4"/>
+                            </svg>
+                        </div>
+                        <h3>On-Premise / Edge</h3>
+                    </div>
+                    <p>Mini PC instalada en su planta + VPN cifrada. Sus datos nunca salen de su red. Cumplimiento de soberanía de datos, latencia mínima.</p>
+                    <ul class="mode-features">
+                        <li>Operación garantizada sin internet</li>
+                        <li>VPN Tailscale / ZeroTier para soporte remoto</li>
+                        <li>Actualización vía Docker Compose</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="demo" class="demo-frame-wrapper">
+                <div class="demo-header">
+                    <span class="demo-pill">Demo en vivo</span>
+                    <h3>BM100 — Medidor de Variador de Velocidad</h3>
+                    <p>UI real reproduciendo mediciones grabadas en planta. Toda la lógica de gráficos (Plotly + Lightweight Charts) corre en su navegador.</p>
+                </div>
+                <div class="demo-frame">
+                    <iframe src="demo/bm100/index.html" loading="lazy" title="Demo BM100 — Medidor de Variador de Velocidad"></iframe>
+                </div>
+                <p class="demo-note">Modo demo · datos pre-grabados de un ensayo real, reproducidos en bucle.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Arquitectura</span>
+                <h2 class="section-title">Stack End-to-End</h2>
+                <p class="section-subtitle">
+                    Desde el sensor en planta hasta el dashboard en su mano — todo bajo nuestro control.
+                </p>
+            </div>
+
+            <div class="arch-diagram">
+                <div id="arch-svg-container" class="arch-svg"></div>
+                <div class="svg-labels" data-svg-w="1615.83" data-svg-h="897.9">
+                    <span class="svg-label" style="--lx: 715; --ly: 100;">Cloud / Edge<br><b>Docker + NestJS</b></span>
+                    <span class="svg-label" style="--lx: 715; --ly: 870;">Bases de datos<br><b>MongoDB + InfluxDB</b></span>
+                    <span class="svg-label" style="--lx: 168; --ly: 328;">Dashboard<br><b>React</b></span>
+                    <span class="svg-label" style="--lx: 137; --ly: 688;">Mobile PWA<br><b>React</b></span>
+                    <span class="svg-label" style="--lx: 1218; --ly: 280;">Sensor Node<br><b>ESP32 + MQTT</b></span>
+                    <span class="svg-label" style="--lx: 1425; --ly: 510;">Edge Gateway<br><b>Mosquitto</b></span>
+                    <span class="svg-label" style="--lx: 1218; --ly: 780;">Actuador<br><b>ESP32 + Relés</b></span>
+                </div>
+            </div>
+
+            <div class="arch-legend">
+                <span class="legend-chip"><i class="dot dot-comm"></i>MQTT / TLS</span>
+                <span class="legend-chip"><i class="dot dot-data"></i>Datos de sensor</span>
+                <span class="legend-chip"><i class="dot dot-power"></i>Potencia</span>
+            </div>
+        </div>
+    </section>
+
     <section id="projects" class="projects">
         <div class="container">
             <div class="section-header">
@@ -402,15 +541,45 @@
                 <button class="filter-btn" data-filter="automation">Automatización</button>
                 <button class="filter-btn" data-filter="electrical">Eléctrica</button>
                 <button class="filter-btn" data-filter="iot">IoT</button>
-                <button class="filter-btn" data-filter="pcb">PCB</button>
             </div>
 
             <div class="projects-grid">
-                <div class="project-card" data-category="automation">
+                <div class="project-card" data-category="iot">
                     <div class="project-image">
-                        <img src="https://via.placeholder.com/400x300.png?text=Automatización+Planta" alt="Automatización Industrial">
+                        <img src="img/projects/bm100.svg" alt="BM100 — Medidor de Variador de Velocidad">
                         <div class="project-overlay">
-                            <button class="project-view" data-project="1">
+                            <a href="#demo" class="project-view" data-project="bm100" aria-label="Ver demo BM100">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 3h6v6M14 10l6.5-6.5M21 14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h7"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <span class="project-tag">IoT · Eléctrica</span>
+                        <h3>BM100 — Medidor de Variador de Velocidad</h3>
+                        <p>Sistema de adquisición y análisis de torque/velocidad en variadores. Captura a alta frecuencia, almacena en SD y visualiza en tiempo real vía web.</p>
+                        <div class="project-tech">
+                            <span>ESP32</span><span>FreeRTOS</span><span>WebSocket</span><span>Plotly</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">±0.5%</span>
+                                <span class="stat-label">Precisión calibrada</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">24/7</span>
+                                <span class="stat-label">Adquisición continua</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="iot">
+                    <div class="project-image">
+                        <img src="img/projects/termomonitor.svg" alt="TermoMonitor — Gestión Energética de Termotanques">
+                        <div class="project-overlay">
+                            <button class="project-view" data-project="termomonitor" aria-label="Ver detalles TermoMonitor">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M15 3h6v6M14 10l6.5-6.5M21 14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h7"/>
                                 </svg>
@@ -418,17 +587,20 @@
                         </div>
                     </div>
                     <div class="project-content">
-                        <span class="project-tag">Automatización</span>
-                        <h3>Sistema SCADA Planta Química</h3>
-                        <p>Implementación completa de sistema de control y monitoreo para planta de procesamiento químico</p>
+                        <span class="project-tag">IoT · Eléctrica</span>
+                        <h3>TermoMonitor — Gestión Energética de Termotanques</h3>
+                        <p>Monitoreo eléctrico y térmico integral con sincronización NTP, medición parcial y dashboards interactivos para auditoría energética.</p>
+                        <div class="project-tech">
+                            <span>ESP32</span><span>PZEM004T</span><span>DS18B20</span><span>Plotly</span>
+                        </div>
                         <div class="project-stats">
                             <div class="stat-item">
-                                <span class="stat-value">40%</span>
-                                <span class="stat-label">Reducción tiempos</span>
+                                <span class="stat-value">7</span>
+                                <span class="stat-label">Variables medidas</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">99.9%</span>
-                                <span class="stat-label">Uptime</span>
+                                <span class="stat-value">NTP</span>
+                                <span class="stat-label">Series temporales</span>
                             </div>
                         </div>
                     </div>
@@ -436,9 +608,9 @@
 
                 <div class="project-card" data-category="electrical">
                     <div class="project-image">
-                        <img src="https://via.placeholder.com/400x300.png?text=Tablero+MT" alt="Tablero Media Tensión">
+                        <img src="img/projects/corrector-fdp.svg" alt="Corrector Automático de Factor de Potencia">
                         <div class="project-overlay">
-                            <button class="project-view" data-project="2">
+                            <button class="project-view" data-project="corrector-fdp" aria-label="Ver detalles CorrectorFDP">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M15 3h6v6M14 10l6.5-6.5M21 14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h7"/>
                                 </svg>
@@ -447,26 +619,29 @@
                     </div>
                     <div class="project-content">
                         <span class="project-tag">Eléctrica</span>
-                        <h3>Celdas Media Tensión 33kV</h3>
-                        <p>Diseño e instalación de sistema de distribución en media tensión para parque industrial</p>
+                        <h3>Corrector Automático de Factor de Potencia</h3>
+                        <p>Equipo que optimiza el factor de potencia en instalaciones eléctricas mediante control inteligente de bancos capacitivos. Reduce energía reactiva y costos.</p>
+                        <div class="project-tech">
+                            <span>ESP32</span><span>FreeRTOS</span><span>PZEM004T</span><span>Relés</span>
+                        </div>
                         <div class="project-stats">
                             <div class="stat-item">
-                                <span class="stat-value">33kV</span>
-                                <span class="stat-label">Capacidad</span>
+                                <span class="stat-value">0.97 → 0.98</span>
+                                <span class="stat-label">Mejora de FP medida</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">12</span>
-                                <span class="stat-label">Celdas instaladas</span>
+                                <span class="stat-value">4</span>
+                                <span class="stat-label">Etapas conmutadas</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card" data-category="iot">
+                <div class="project-card" data-category="automation">
                     <div class="project-image">
-                        <img src="https://via.placeholder.com/400x300.png?text=IoT+Monitoring" alt="Sistema IoT">
+                        <img src="img/projects/agro-riego.svg" alt="Riego Inteligente Agro">
                         <div class="project-overlay">
-                            <button class="project-view" data-project="3">
+                            <button class="project-view" data-project="agro-riego" aria-label="Ver detalles Riego Agro">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M15 3h6v6M14 10l6.5-6.5M21 14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h7"/>
                                 </svg>
@@ -474,45 +649,20 @@
                         </div>
                     </div>
                     <div class="project-content">
-                        <span class="project-tag">IoT</span>
-                        <h3>Monitoreo Ambiental IoT</h3>
-                        <p>Red de sensores inteligentes para monitoreo de variables ambientales críticas en tiempo real</p>
+                        <span class="project-tag">Automatización · IoT</span>
+                        <h3>Riego Inteligente para Agro</h3>
+                        <p>Red de nodos LoRaWAN para humedad de suelo, clima y control de electroválvulas. Reglas automáticas y operación remota desde la plataforma.</p>
+                        <div class="project-tech">
+                            <span>LoRaWAN</span><span>ESP32</span><span>MQTT</span><span>Reglas</span>
+                        </div>
                         <div class="project-stats">
                             <div class="stat-item">
-                                <span class="stat-value">500+</span>
-                                <span class="stat-label">Sensores</span>
+                                <span class="stat-value">−30%</span>
+                                <span class="stat-label">Consumo de agua</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">24/7</span>
-                                <span class="stat-label">Monitoreo</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-category="pcb">
-                    <div class="project-image">
-                        <img src="https://via.placeholder.com/400x300.png?text=PCB+Design" alt="Diseño PCB">
-                        <div class="project-overlay">
-                            <button class="project-view" data-project="4">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M15 3h6v6M14 10l6.5-6.5M21 14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h7"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-tag">PCB</span>
-                        <h3>Controlador Industrial Custom</h3>
-                        <p>Desarrollo de PCB multicapa para sistema de control industrial de alta confiabilidad</p>
-                        <div class="project-stats">
-                            <div class="stat-item">
-                                <span class="stat-value">8</span>
-                                <span class="stat-label">Capas</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-value">HDI</span>
-                                <span class="stat-label">Tecnología</span>
+                                <span class="stat-value">km</span>
+                                <span class="stat-label">Cobertura LoRaWAN</span>
                             </div>
                         </div>
                     </div>
@@ -730,9 +880,9 @@
                         <label for="service">Servicio de interés</label>
                         <select id="service" name="service" required>
                             <option value="">Seleccione un servicio</option>
+                            <option value="platform">Plataforma IoT Buep</option>
                             <option value="pcb">Diseño de PCBs</option>
                             <option value="automation">Automatización PLC</option>
-                            <option value="iot">IoT Industrial</option>
                             <option value="electrical">Tableros Eléctricos</option>
                             <option value="engineering">Ingeniería Eléctrica</option>
                             <option value="web">Desarrollo Web Industrial</option>
@@ -791,9 +941,9 @@
                 <div class="footer-links">
                     <div class="footer-column">
                         <h4>Servicios</h4>
+                        <a href="#platform">Plataforma IoT</a>
                         <a href="#services">Diseño PCBs</a>
                         <a href="#services">Automatización</a>
-                        <a href="#services">IoT Industrial</a>
                         <a href="#services">Ingeniería Eléctrica</a>
                     </div>
 
@@ -801,16 +951,16 @@
                         <h4>Empresa</h4>
                         <a href="#about">Sobre Nosotros</a>
                         <a href="#projects">Proyectos</a>
-                        <a href="#technologies">Tecnologías</a>
+                        <a href="#architecture">Arquitectura</a>
                         <a href="#contact">Contacto</a>
                     </div>
 
                     <div class="footer-column">
                         <h4>Recursos</h4>
-                        <a href="#">Blog Técnico</a>
-                        <a href="#">Casos de Estudio</a>
-                        <a href="#">Certificaciones</a>
-                        <a href="#">FAQ</a>
+                        <a href="#demo">Demo en vivo</a>
+                        <a href="docs/Manual_BM100.pdf" target="_blank" rel="noopener">Manual BM100 (PDF)</a>
+                        <a href="#technologies">Certificaciones</a>
+                        <a href="#contact">Solicitar consulta</a>
                     </div>
                 </div>
             </div>

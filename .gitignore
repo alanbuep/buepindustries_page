@@ -1,0 +1,17 @@
+# Carpeta local de proyectos de referencia (no se publica)
+ejemplos/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs y temporales
+*.log
+.cache/

@@ -292,24 +292,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Cargar y animar el diagrama SVG
-    const diagramContainer = document.getElementById('diagram-container');
-    if (diagramContainer) {
+    // Cargar y animar el diagrama SVG en cada contenedor que lo requiera
+    const svgTargets = ['diagram-container', 'arch-svg-container']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+    if (svgTargets.length) {
         fetch('img/diagram.svg')
             .then(response => {
-                if (!response.ok) {
-                    throw new Error('No se pudo cargar el SVG');
-                }
+                if (!response.ok) throw new Error('No se pudo cargar el SVG');
                 return response.text();
             })
             .then(svgText => {
-                diagramContainer.innerHTML = svgText;
-                const svgElement = diagramContainer.querySelector('svg');
+                svgTargets.forEach(container => {
+                    container.innerHTML = svgText;
+                    const svgElement = container.querySelector('svg');
+                    if (!svgElement) return;
 
-                if (svgElement) {
-                    console.log('SVG cargado correctamente');
-
-                    // Seleccionar todas las líneas de conexión (pistas) para animar
                     const pistas = svgElement.querySelectorAll(
                         '#_Pista_Nube_ line, #_Pista_DB_ line, #_Pista_PC_ polyline, ' +
                         '#_Pista_Mobile_ polyline, #_Pista_Chip_1_ polyline, ' +
@@ -318,38 +317,23 @@ document.addEventListener('DOMContentLoaded', () => {
                         '#_Pista_energia_ polyline, #_Pista_Temp_ polyline, ' +
                         '#_Pista_Humedad_ polyline, #_Pista_Tacometro_ polyline'
                     );
-
-                    console.log(`Encontradas ${pistas.length} líneas para animar`);
-
                     pistas.forEach((pista, index) => {
-                        // Agregar clase para animación
                         pista.classList.add('energy-line');
-                        // Delay diferente para cada línea
                         pista.style.animationDelay = (index * 0.2) + 's';
                     });
 
-                    // Seleccionar líneas de los chips y componentes para resaltar sin movimiento
                     const staticLines = svgElement.querySelectorAll(
                         '#_Chip_1_ .cls-1, #_Chip_2_ .cls-1, #_Chip_3_ .cls-1, ' +
                         '#_Rule_ .cls-1, #_PC_ .cls-1, #_Mobile_ path, #_Mobile_ circle, ' +
                         '#_Gateway_ path, #_Nube_ path, #_DB_ path, ' +
                         '#_Humedad_, #_Temp_ .cls-2, #_Tacometro_, #_energia_'
                     );
-
-                    console.log(`Encontradas ${staticLines.length} líneas/elementos estáticos para resaltar`);
-
-                    staticLines.forEach(line => {
-                        line.classList.add('component-static');
-                    });
-                } else {
-                    console.error('No se encontró el elemento SVG');
-                }
+                    staticLines.forEach(line => line.classList.add('component-static'));
+                });
             })
             .catch(error => {
                 console.error('Error cargando SVG:', error);
             });
-    } else {
-        console.error('No se encontró el contenedor del diagrama');
     }
 
     console.log('Buep Industries - Landing Page Cargada');

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/x-icon" href="escudo_logo.ico">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .demo-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(16, 185, 129, 0.92);
+            color: #fff;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        .demo-banner::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+            animation: demo-blink 1.4s infinite;
+        }
+        @keyframes demo-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        body { padding-top: 28px; }
+    </style>
+    <title>BM100 — Demo · Buep Industries</title>
+</head>
+
+<body>
+    <div class="demo-banner">Modo demo · datos pre-grabados de un ensayo real</div>
+    <header class="header">
+        <div class="title-header">
+            <div class="made-by-container">
+                <img src="Buep_Industries.webp" alt="Buep Industries Logo" class="logo">
+            </div>
+            <div class="title-container">
+                <h1 class="title grey">BM100</h1>
+                <h3 class="subtitle">Medidor de freno</h3>
+                <p class="state" id="state"></p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="hamburger" id="hamburger">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <button class="nav-button" id="inicio">Inicio</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-button" id="medicion">Realizar mediciones</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-button" id="list">Ver Archivos</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-button" id="settings">⚙️ Ajustes</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="mi-contenedor" id="miAplicacion">
+        <div id="connectionLoader" class="loader-container" style="display: none;">
+            <div class="loader"></div>
+            <span class="measurement-subtitle">Conectando al BM100</span>
+        </div>
+    </div>
+
+    <script src="plotly-cartesian.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
